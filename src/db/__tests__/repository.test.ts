@@ -29,6 +29,53 @@ describe('memo repository', () => {
     );
   });
 
+  it('initializes the game score table', async () => {
+    const database = createDatabase();
+    const repository = createMemoRepository(database, () => 1000);
+
+    await repository.initializeDatabase();
+
+    expect(database.execAsync).toHaveBeenCalledWith(
+      expect.stringContaining('CREATE TABLE IF NOT EXISTS game_scores'),
+    );
+  });
+
+  it('returns zero when the snake high score has not been saved', async () => {
+    const database = createDatabase({
+      getFirstAsync: jest.fn(async () => null),
+    });
+    const repository = createMemoRepository(database);
+
+    await expect(repository.getSnakeHighScore()).resolves.toBe(0);
+    expect(database.getFirstAsync).toHaveBeenCalledWith(
+      expect.stringContaining('FROM game_scores'),
+      ['snake'],
+    );
+  });
+
+  it('reads the saved snake high score', async () => {
+    const database = createDatabase({
+      getFirstAsync: jest.fn(async () => ({ high_score: 12 })),
+    });
+    const repository = createMemoRepository(database);
+
+    await expect(repository.getSnakeHighScore()).resolves.toBe(12);
+  });
+
+  it('upserts the snake high score without lowering it', async () => {
+    const database = createDatabase();
+    const repository = createMemoRepository(database);
+
+    await repository.saveSnakeHighScore(12);
+
+    expect(database.runAsync).toHaveBeenCalledWith(
+      expect.stringContaining(
+        'MAX(game_scores.high_score, excluded.high_score)',
+      ),
+      ['snake', 12],
+    );
+  });
+
   it('trims a category name before inserting it', async () => {
     const database = createDatabase({
       getFirstAsync: jest.fn(async () => ({
