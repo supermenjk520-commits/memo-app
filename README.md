@@ -29,7 +29,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 文件名 | `备忘录-Android11-arm64-v1.0.0.apk` |
+| 文件名 | `memo-app-Android11-arm64-v1.0.0.apk` |
 | 应用包名 | `com.memoapp.local` |
 | 版本 | `1.0.0` |
 | 适用架构 | `arm64-v8a` |
