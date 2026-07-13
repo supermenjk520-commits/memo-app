@@ -18,6 +18,7 @@ export default function RootLayout() {
         }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="note/[id]" options={{ title: '编辑笔记' }} />
+        <Stack.Screen name="snake" options={{ title: '贪吃蛇' }} />
       </Stack>
     </AppBootstrap>
   );

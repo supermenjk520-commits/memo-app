@@ -83,13 +83,22 @@ export default function HomeScreen() {
             备忘录
           </Text>
         </View>
-        <Pressable
-          accessibilityLabel="分类管理"
-          accessibilityRole="button"
-          onPress={() => setIsManagingCategories(true)}
-          style={styles.manageButton}>
-          <Text style={styles.manageButtonText}>分类管理</Text>
-        </Pressable>
+        <View style={styles.headerActions}>
+          <Pressable
+            accessibilityLabel="打开小游戏"
+            accessibilityRole="button"
+            onPress={() => router.push('/snake')}
+            style={styles.headerButton}>
+            <Text style={styles.headerButtonText}>小游戏</Text>
+          </Pressable>
+          <Pressable
+            accessibilityLabel="分类管理"
+            accessibilityRole="button"
+            onPress={() => setIsManagingCategories(true)}
+            style={styles.headerButton}>
+            <Text style={styles.headerButtonText}>分类管理</Text>
+          </Pressable>
+        </View>
       </View>
 
       {loadError ? (
@@ -182,7 +191,13 @@ const styles = StyleSheet.create({
     fontSize: 30,
     fontWeight: '700',
   },
-  manageButton: {
+  headerActions: {
+    flexShrink: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  headerButton: {
     minHeight: sizes.touchTarget,
     flexShrink: 0,
     justifyContent: 'center',
@@ -192,7 +207,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
     backgroundColor: colors.surface,
   },
-  manageButtonText: {
+  headerButtonText: {
     color: colors.text,
     fontSize: 14,
     fontWeight: '600',

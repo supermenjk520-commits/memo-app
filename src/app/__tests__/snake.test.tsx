@@ -77,6 +77,26 @@ describe('SnakeScreen', () => {
     expect(start).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the board inside the padded play region', async () => {
+    mockGame('idle');
+    const view = await render(<SnakeScreen />);
+
+    await fireEvent(
+      view.getByTestId('snake-board-region'),
+      'layout',
+      {
+        nativeEvent: {
+          layout: { height: 400, width: 375 },
+        },
+      },
+    );
+
+    expect(mockedSnakeBoard.mock.calls.at(-1)?.[0].style).toEqual({
+      height: 335,
+      width: 335,
+    });
+  });
+
   it('pauses a running game and forwards swipe directions', async () => {
     mockGame('running');
     const view = await render(<SnakeScreen />);

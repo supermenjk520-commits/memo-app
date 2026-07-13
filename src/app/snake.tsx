@@ -26,7 +26,14 @@ export default function SnakeScreen() {
 
   const measureBoardRegion = (event: LayoutChangeEvent) => {
     const { height, width } = event.nativeEvent.layout;
-    setBoardSize(Math.floor(Math.min(height, width)));
+    const availableHeight = height - spacing.md * 2;
+    const availableWidth = width - spacing.lg * 2;
+    setBoardSize(
+      Math.max(
+        0,
+        Math.floor(Math.min(availableHeight, availableWidth)),
+      ),
+    );
   };
 
   return (
@@ -45,7 +52,10 @@ export default function SnakeScreen() {
         </View>
       </View>
 
-      <View onLayout={measureBoardRegion} style={styles.boardRegion}>
+      <View
+        onLayout={measureBoardRegion}
+        style={styles.boardRegion}
+        testID="snake-board-region">
         <SnakeBoard
           game={game}
           onDirectionChange={changeDirection}
