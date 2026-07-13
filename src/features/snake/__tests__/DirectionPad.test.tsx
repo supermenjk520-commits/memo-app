@@ -34,6 +34,7 @@ describe('DirectionPad', () => {
       StyleSheet.flatten(view.getByTestId('direction-pad').props.style),
     ).toEqual(
       expect.objectContaining({
+        height: 96,
         minHeight: 96,
         width: sizes.touchTarget * 3 + spacing.sm * 2,
       }),

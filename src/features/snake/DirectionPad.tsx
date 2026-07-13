@@ -87,6 +87,7 @@ const styles = StyleSheet.create({
     width: sizes.touchTarget * 3 + spacing.sm * 2,
     height: 96,
     minHeight: 96,
+    alignSelf: 'center',
     alignItems: 'center',
     gap: spacing.sm,
   },
