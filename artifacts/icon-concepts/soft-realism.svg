@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#edf2ee"/>
+      <stop offset="1" stop-color="#dce5df"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffef8"/>
+      <stop offset=".72" stop-color="#f5f2e8"/>
+      <stop offset="1" stop-color="#e8e3d6"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e1ded3"/>
+      <stop offset="1" stop-color="#faf8ef"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="30" stdDeviation="28" flood-color="#153c2f" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <ellipse cx="512" cy="810" rx="250" ry="34" fill="#153c2f" opacity=".09"/>
+  <path d="M282 214h326l136 136v430H282z" fill="url(#paper)" stroke="#d1d2c9" stroke-width="8" filter="url(#shadow)"/>
+  <path d="M608 214v136h136" fill="url(#fold)" stroke="#d1d2c9" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M360 516h304" fill="none" stroke="#28664d" stroke-width="56" stroke-linecap="round"/>
+  <circle cx="360" cy="516" r="28" fill="#174633"/>
+  <path d="M360 642h220M360 700h148" fill="none" stroke="#b2b8ae" stroke-width="16" stroke-linecap="round"/>
+  <path d="M300 244v500" fill="none" stroke="#ffffff" stroke-width="5" opacity=".7"/>
+</svg>
