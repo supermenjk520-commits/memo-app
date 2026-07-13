@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>应用图标方案对比</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f5f3;
+      --surface: #ffffff;
+      --text: #20231f;
+      --muted: #686d66;
+      --line: #d8dbd6;
+      --accent: #b7462a;
+      --accent-soft: #fff4ef;
+      --focus: #176b57;
+      --shadow: 0 8px 24px rgba(32, 35, 31, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      letter-spacing: 0;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 48px 0 132px;
+    }
+
+    header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .concept-card {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: stretch;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      background: var(--surface);
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+
+    .concept-card:hover {
+      border-color: #a8ada5;
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .concept-card:focus-visible {
+      outline: 3px solid rgba(23, 107, 87, 0.28);
+      outline-offset: 3px;
+    }
+
+    .concept-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent), var(--shadow);
+    }
+
+    .card-number {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .concept-card[aria-pressed="true"] .card-number {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .primary-preview {
+      display: grid;
+      min-height: 216px;
+      place-items: center;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+      padding-bottom: 20px;
+    }
+
+    .primary-preview img {
+      display: block;
+      width: 192px;
+      height: 192px;
+      object-fit: contain;
+    }
+
+    .preview-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: end;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .preview {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-box {
+      display: grid;
+      width: 64px;
+      height: 64px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #f8f8f6;
+    }
+
+    .preview-box img {
+      display: block;
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+    }
+
+    .preview-box.favicon img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .preview-box.circle {
+      border-radius: 50%;
+    }
+
+    .preview-box.rounded {
+      border-radius: 14px;
+    }
+
+    .preview-label {
+      overflow-wrap: anywhere;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .card-copy {
+      margin-top: auto;
+    }
+
+    .card-copy h2 {
+      margin: 0 0 7px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .card-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .selection-bar {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 10;
+      border-top: 1px solid #c9ccc7;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 -8px 24px rgba(32, 35, 31, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .selection-inner {
+      display: flex;
+      width: min(1180px, calc(100% - 40px));
+      min-height: 76px;
+      margin: 0 auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 0;
+    }
+
+    .selection-status {
+      min-width: 0;
+    }
+
+    .selection-kicker {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .selection-name {
+      display: block;
+      overflow-wrap: anywhere;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .selection-instruction {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      text-align: right;
+    }
+
+    @media (max-width: 900px) {
+      .concept-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .concept-card {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        column-gap: 22px;
+      }
+
+      .primary-preview {
+        grid-row: span 2;
+        min-height: 0;
+        margin: 0;
+        border-right: 1px solid var(--line);
+        border-bottom: 0;
+        padding: 10px 20px 10px 0;
+      }
+    }
+
+    @media (max-width: 620px) {
+      main {
+        width: min(100% - 24px, 440px);
+        padding-top: 28px;
+        padding-bottom: 154px;
+      }
+
+      .concept-card {
+        display: flex;
+        padding: 18px;
+      }
+
+      .primary-preview {
+        min-height: 210px;
+        margin-bottom: 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 0 0 18px;
+      }
+
+      .preview-row {
+        gap: 6px;
+      }
+
+      .preview-box {
+        width: 58px;
+        height: 58px;
+      }
+
+      .preview-box img {
+        width: 58px;
+        height: 58px;
+      }
+
+      .selection-inner {
+        width: calc(100% - 24px);
+        min-height: 104px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .selection-instruction {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .concept-card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>应用图标方案对比</h1>
+      <p>查看不同尺寸与系统遮罩下的效果，点击卡片选择你更喜欢的方向。</p>
+    </header>
+
+    <section class="concept-grid" aria-label="图标风格方案">
+      <button class="concept-card" type="button" data-number="1" data-name="科技感" aria-pressed="false">
+        <span class="card-number">1</span>
+        <span class="primary-preview"><img src="technology.svg" alt="科技感图标，192 像素预览"></span>
+        <span class="preview-row">
+          <span class="preview"><span class="preview-box"><img src="technology.svg" alt=""></span><span class="preview-label">启动器 64px</span></span>
+          <span class="preview"><span class="preview-box favicon"><img src="technology.svg" alt=""></span><span class="preview-label">网站图标 32px</span></span>
+          <span class="preview"><span class="preview-box circle"><img src="technology.svg" alt=""></span><span class="preview-label">圆形遮罩</span></span>
+          <span class="preview"><span class="preview-box rounded"><img src="technology.svg" alt=""></span><span class="preview-label">圆角方形</span></span>
+        </span>
+        <span class="card-copy"><h2>科技感</h2><p>锐利几何与冷静结构，强调智能工具的现代效率。</p></span>
+      </button>
+
+      <button class="concept-card" type="button" data-number="2" data-name="复古风" aria-pressed="false">
+        <span class="card-number">2</span>
+        <span class="primary-preview"><img src="retro.svg" alt="复古风图标，192 像素预览"></span>
+        <span class="preview-row">
+          <span class="preview"><span class="preview-box"><img src="retro.svg" alt=""></span><span class="preview-label">启动器 64px</span></span>
+          <span class="preview"><span class="preview-box favicon"><img src="retro.svg" alt=""></span><span class="preview-label">网站图标 32px</span></span>
+          <span class="preview"><span class="preview-box circle"><img src="retro.svg" alt=""></span><span class="preview-label">圆形遮罩</span></span>
+          <span class="preview"><span class="preview-box rounded"><img src="retro.svg" alt=""></span><span class="preview-label">圆角方形</span></span>
+        </span>
+        <span class="card-copy"><h2>复古风</h2><p>经典配色与怀旧细节，带来熟悉而有个性的观感。</p></span>
+      </button>
+
+      <button class="concept-card" type="button" data-number="3" data-name="波普风" aria-pressed="false">
+        <span class="card-number">3</span>
+        <span class="primary-preview"><img src="pop.svg" alt="波普风图标，192 像素预览"></span>
+        <span class="preview-row">
+          <span class="preview"><span class="preview-box"><img src="pop.svg" alt=""></span><span class="preview-label">启动器 64px</span></span>
+          <span class="preview"><span class="preview-box favicon"><img src="pop.svg" alt=""></span><span class="preview-label">网站图标 32px</span></span>
+          <span class="preview"><span class="preview-box circle"><img src="pop.svg" alt=""></span><span class="preview-label">圆形遮罩</span></span>
+          <span class="preview"><span class="preview-box rounded"><img src="pop.svg" alt=""></span><span class="preview-label">圆角方形</span></span>
+        </span>
+        <span class="card-copy"><h2>波普风</h2><p>明快色块与强烈对比，辨识度高，气质更活泼。</p></span>
+      </button>
+
+      <button class="concept-card" type="button" data-number="4" data-name="主流商务" aria-pressed="false">
+        <span class="card-number">4</span>
+        <span class="primary-preview"><img src="mainstream.svg" alt="主流商务图标，192 像素预览"></span>
+        <span class="preview-row">
+          <span class="preview"><span class="preview-box"><img src="mainstream.svg" alt=""></span><span class="preview-label">启动器 64px</span></span>
+          <span class="preview"><span class="preview-box favicon"><img src="mainstream.svg" alt=""></span><span class="preview-label">网站图标 32px</span></span>
+          <span class="preview"><span class="preview-box circle"><img src="mainstream.svg" alt=""></span><span class="preview-label">圆形遮罩</span></span>
+          <span class="preview"><span class="preview-box rounded"><img src="mainstream.svg" alt=""></span><span class="preview-label">圆角方形</span></span>
+        </span>
+        <span class="card-copy"><h2>主流商务</h2><p>成熟稳妥的产品语言，适合广泛场景与长期使用。</p></span>
+      </button>
+
+      <button class="concept-card" type="button" data-number="5" data-name="极简风" aria-pressed="false">
+        <span class="card-number">5</span>
+        <span class="primary-preview"><img src="minimal.svg" alt="极简风图标，192 像素预览"></span>
+        <span class="preview-row">
+          <span class="preview"><span class="preview-box"><img src="minimal.svg" alt=""></span><span class="preview-label">启动器 64px</span></span>
+          <span class="preview"><span class="preview-box favicon"><img src="minimal.svg" alt=""></span><span class="preview-label">网站图标 32px</span></span>
+          <span class="preview"><span class="preview-box circle"><img src="minimal.svg" alt=""></span><span class="preview-label">圆形遮罩</span></span>
+          <span class="preview"><span class="preview-box rounded"><img src="minimal.svg" alt=""></span><span class="preview-label">圆角方形</span></span>
+        </span>
+        <span class="card-copy"><h2>极简风</h2><p>减少装饰，只保留核心轮廓，在小尺寸下依然清楚。</p></span>
+      </button>
+
+      <button class="concept-card" type="button" data-number="6" data-name="柔和写实" aria-pressed="false">
+        <span class="card-number">6</span>
+        <span class="primary-preview"><img src="soft-realism.svg" alt="柔和写实图标，192 像素预览"></span>
+        <span class="preview-row">
+          <span class="preview"><span class="preview-box"><img src="soft-realism.svg" alt=""></span><span class="preview-label">启动器 64px</span></span>
+          <span class="preview"><span class="preview-box favicon"><img src="soft-realism.svg" alt=""></span><span class="preview-label">网站图标 32px</span></span>
+          <span class="preview"><span class="preview-box circle"><img src="soft-realism.svg" alt=""></span><span class="preview-label">圆形遮罩</span></span>
+          <span class="preview"><span class="preview-box rounded"><img src="soft-realism.svg" alt=""></span><span class="preview-label">圆角方形</span></span>
+        </span>
+        <span class="card-copy"><h2>柔和写实</h2><p>细腻层次与温和质感，让工具形象更亲近自然。</p></span>
+      </button>
+    </section>
+  </main>
+
+  <aside class="selection-bar" aria-live="polite">
+    <div class="selection-inner">
+      <div class="selection-status">
+        <span class="selection-kicker">当前选择</span>
+        <strong class="selection-name" id="selection-name">尚未选择</strong>
+      </div>
+      <p class="selection-instruction" id="selection-instruction">点击上方任意方案，然后返回 Codex 告诉我所选编号或名称。</p>
+    </div>
+  </aside>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll(".concept-card"));
+    const selectionName = document.querySelector("#selection-name");
+    const selectionInstruction = document.querySelector("#selection-instruction");
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        cards.forEach((item) => item.setAttribute("aria-pressed", String(item === card)));
+        selectionName.textContent = `${card.dataset.number} 号 · ${card.dataset.name}`;
+        selectionInstruction.textContent = `请返回 Codex，告诉我你选择了 ${card.dataset.number} 号「${card.dataset.name}」。`;
+      });
+    });
+  </script>
+</body>
+</html>
