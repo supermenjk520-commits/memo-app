@@ -99,10 +99,29 @@ export default function SnakeScreen() {
         {game.phase === 'gameOver' ? (
           <>
             <View
+              accessible
+              accessibilityLabel={`游戏结束，本局得分 ${game.score}`}
+              accessibilityLiveRegion="polite"
               style={styles.gameOverSummary}
               testID="snake-game-over-summary">
-              <Text style={styles.statusText}>游戏结束</Text>
-              <Text style={styles.finalScore}>
+              <Text
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+                numberOfLines={1}
+                style={[
+                  styles.statusText,
+                  styles.gameOverSummaryText,
+                ]}>
+                游戏结束
+              </Text>
+              <Text
+                adjustsFontSizeToFit
+                minimumFontScale={0.75}
+                numberOfLines={1}
+                style={[
+                  styles.finalScore,
+                  styles.gameOverSummaryText,
+                ]}>
                 本局得分 {game.score}
               </Text>
             </View>
@@ -216,10 +235,14 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   gameOverSummary: {
+    width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
+  },
+  gameOverSummaryText: {
+    flexShrink: 1,
   },
   actionButton: {
     minWidth: 132,

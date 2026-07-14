@@ -181,4 +181,35 @@ describe('SnakeScreen', () => {
       'row',
     );
   });
+
+  it('keeps the game over summary inside narrow screens', async () => {
+    mockGame('gameOver');
+    const view = await render(<SnakeScreen />);
+
+    const summary = view.getByTestId('snake-game-over-summary');
+    const summaryView = within(summary);
+    const status = summaryView.getByText('游戏结束');
+    const finalScore = summaryView.getByText('本局得分 3');
+
+    expect(StyleSheet.flatten(summary.props.style).width).toBe('100%');
+    for (const text of [status, finalScore]) {
+      expect(text.props.numberOfLines).toBe(1);
+      expect(text.props.adjustsFontSizeToFit).toBe(true);
+      expect(text.props.minimumFontScale).toBe(0.75);
+      expect(StyleSheet.flatten(text.props.style).flexShrink).toBe(1);
+    }
+  });
+
+  it('announces the game over summary to screen readers', async () => {
+    mockGame('gameOver');
+    const view = await render(<SnakeScreen />);
+
+    const summary = view.getByTestId('snake-game-over-summary');
+
+    expect(summary.props.accessible).toBe(true);
+    expect(summary.props.accessibilityLiveRegion).toBe('polite');
+    expect(summary.props.accessibilityLabel).toBe(
+      '游戏结束，本局得分 3',
+    );
+  });
 });
