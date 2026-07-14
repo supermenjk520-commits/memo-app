@@ -55,7 +55,7 @@
 
 ## 贪吃蛇方向键验收（2026-07-13）
 
-- 自动化复测：`npm test -- --runTestsByPath src/features/snake/__tests__/DirectionPad.test.tsx src/app/__tests__/snake.test.tsx`（2 个测试套件，9 个测试通过）
+- 自动化复测：`npm test -- --runTestsByPath src/features/snake/__tests__/DirectionPad.test.tsx src/app/__tests__/snake.test.tsx src/features/snake/__tests__/engine.test.ts`（3 个测试套件，19 个测试通过）
 
 | 验收项目 | 结果 | 实际结果 |
 |---|---|---|
