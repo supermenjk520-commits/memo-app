@@ -30,7 +30,11 @@ function DirectionButton({
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={() => onDirectionChange(direction)}
-      style={[styles.button, disabled && styles.disabledButton]}>
+      style={({ pressed }) => [
+        styles.button,
+        disabled && styles.disabledButton,
+        pressed && !disabled && styles.buttonPressed,
+      ]}>
       <Text
         allowFontScaling={false}
         style={[styles.arrow, disabled && styles.disabledArrow]}>
@@ -114,6 +118,9 @@ const styles = StyleSheet.create({
   disabledButton: {
     borderColor: colors.border,
     backgroundColor: colors.surfaceMuted,
+  },
+  buttonPressed: {
+    opacity: 0.72,
   },
   arrow: {
     color: colors.accent,

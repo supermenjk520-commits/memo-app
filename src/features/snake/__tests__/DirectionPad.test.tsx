@@ -1,4 +1,9 @@
-import { fireEvent, render, within } from '@testing-library/react-native';
+import {
+  fireEvent,
+  render,
+  userEvent,
+  within,
+} from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import { colors, sizes, spacing } from '@/theme';
@@ -34,6 +39,7 @@ describe('DirectionPad', () => {
       StyleSheet.flatten(view.getByTestId('direction-pad').props.style),
     ).toEqual(
       expect.objectContaining({
+        alignSelf: 'center',
         height: 96,
         minHeight: 96,
         width: sizes.touchTarget * 3 + spacing.sm * 2,
@@ -63,6 +69,33 @@ describe('DirectionPad', () => {
     ]);
   });
 
+  it('shows feedback while an enabled direction button is pressed', async () => {
+    const view = await render(
+      <DirectionPad disabled={false} onDirectionChange={jest.fn()} />,
+    );
+    const upButton = view.getByRole('button', { name: '向上' });
+    const observedOpacities: (number | undefined)[] = [];
+    const user = userEvent.setup({
+      advanceTimers: () => {
+        observedOpacities.push(
+          StyleSheet.flatten(
+            view.getByRole('button', { name: '向上' }).props.style,
+          ).opacity,
+        );
+      },
+    });
+
+    expect(StyleSheet.flatten(upButton.props.style).opacity).toBeUndefined();
+
+    await user.press(upButton);
+    expect(observedOpacities).toContain(0.72);
+    expect(
+      StyleSheet.flatten(
+        view.getByRole('button', { name: '向上' }).props.style,
+      ).opacity,
+    ).toBeUndefined();
+  });
+
   it('marks every button disabled and blocks direction changes', async () => {
     const onDirectionChange = jest.fn();
     const view = await render(
@@ -74,6 +107,7 @@ describe('DirectionPad', () => {
     const buttons = view.getAllByRole('button', {
       includeHiddenElements: true,
     });
+    const user = userEvent.setup();
 
     expect(buttons).toHaveLength(4);
     for (const button of buttons) {
@@ -82,7 +116,8 @@ describe('DirectionPad', () => {
       expect(button.props.accessibilityState).toEqual({ disabled: true });
       expect(style.backgroundColor).toBe(colors.surfaceMuted);
       expect(style.borderColor).toBe(colors.border);
-      await fireEvent.press(button);
+      await user.press(button);
+      expect(StyleSheet.flatten(button.props.style).opacity).toBeUndefined();
     }
 
     expect(onDirectionChange).not.toHaveBeenCalled();
