@@ -98,8 +98,14 @@ export default function SnakeScreen() {
 
         {game.phase === 'gameOver' ? (
           <>
-            <Text style={styles.statusText}>游戏结束</Text>
-            <Text style={styles.finalScore}>本局得分 {game.score}</Text>
+            <View
+              style={styles.gameOverSummary}
+              testID="snake-game-over-summary">
+              <Text style={styles.statusText}>游戏结束</Text>
+              <Text style={styles.finalScore}>
+                本局得分 {game.score}
+              </Text>
+            </View>
             <ActionButton label="再来一局" onPress={restart} primary />
           </>
         ) : null}
@@ -208,6 +214,12 @@ const styles = StyleSheet.create({
   finalScore: {
     color: colors.textMuted,
     fontSize: 14,
+  },
+  gameOverSummary: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
   },
   actionButton: {
     minWidth: 132,

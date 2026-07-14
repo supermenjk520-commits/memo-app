@@ -1,4 +1,9 @@
-import { fireEvent, render } from '@testing-library/react-native';
+import {
+  fireEvent,
+  render,
+  within,
+} from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import { useSnakeGame } from '@/features/snake/useSnakeGame';
 import { SnakeBoard } from '@/features/snake/SnakeBoard';
@@ -161,5 +166,19 @@ describe('SnakeScreen', () => {
     );
 
     expect(restart).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the game over summary in a horizontal row', async () => {
+    mockGame('gameOver');
+    const view = await render(<SnakeScreen />);
+
+    const summary = view.getByTestId('snake-game-over-summary');
+    const summaryView = within(summary);
+
+    expect(summaryView.getByText('游戏结束')).toBeTruthy();
+    expect(summaryView.getByText('本局得分 3')).toBeTruthy();
+    expect(StyleSheet.flatten(summary.props.style).flexDirection).toBe(
+      'row',
+    );
   });
 });
