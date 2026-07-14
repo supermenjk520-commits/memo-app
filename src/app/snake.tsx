@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { DirectionPad } from '@/features/snake/DirectionPad';
 import { SnakeBoard } from '@/features/snake/SnakeBoard';
 import { useSnakeGame } from '@/features/snake/useSnakeGame';
 import { colors, radii, sizes, spacing } from '@/theme';
@@ -66,6 +67,11 @@ export default function SnakeScreen() {
           }
         />
       </View>
+
+      <DirectionPad
+        disabled={game.phase !== 'running'}
+        onDirectionChange={changeDirection}
+      />
 
       <View style={styles.actionRegion}>
         {game.phase === 'idle' ? (

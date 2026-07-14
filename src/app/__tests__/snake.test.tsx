@@ -23,6 +23,18 @@ const pause = jest.fn();
 const resume = jest.fn();
 const restart = jest.fn();
 const changeDirection = jest.fn();
+const directionLabels = ['向上', '向下', '向左', '向右'] as const;
+
+function expectDirectionPadDisabled(
+  view: Awaited<ReturnType<typeof render>>,
+) {
+  for (const label of directionLabels) {
+    expect(
+      view.getByRole('button', { name: label }).props.accessibilityState
+        .disabled,
+    ).toBe(true);
+  }
+}
 
 function createGame(phase: GamePhase): SnakeState {
   return {
@@ -70,6 +82,7 @@ describe('SnakeScreen', () => {
         onDirectionChange: changeDirection,
       }),
     );
+    expectDirectionPadDisabled(view);
 
     await fireEvent.press(
       view.getByRole('button', { name: '开始游戏' }),
@@ -104,6 +117,17 @@ describe('SnakeScreen', () => {
     mockedSnakeBoard.mock.calls[0][0].onDirectionChange('up');
     expect(changeDirection).toHaveBeenCalledWith('up');
 
+    for (const label of directionLabels) {
+      expect(
+        view.getByRole('button', { name: label }).props
+          .accessibilityState.disabled,
+      ).toBe(false);
+    }
+    await fireEvent.press(
+      view.getByRole('button', { name: '向左' }),
+    );
+    expect(changeDirection).toHaveBeenLastCalledWith('left');
+
     await fireEvent.press(view.getByRole('button', { name: '暂停' }));
     expect(pause).toHaveBeenCalledTimes(1);
   });
@@ -112,6 +136,7 @@ describe('SnakeScreen', () => {
     mockGame('paused');
     const view = await render(<SnakeScreen />);
 
+    expectDirectionPadDisabled(view);
     expect(view.getByText('已暂停')).toBeTruthy();
     await fireEvent.press(
       view.getByRole('button', { name: '继续游戏' }),
@@ -128,6 +153,7 @@ describe('SnakeScreen', () => {
     mockGame('gameOver');
     const view = await render(<SnakeScreen />);
 
+    expectDirectionPadDisabled(view);
     expect(view.getByText('游戏结束')).toBeTruthy();
     expect(view.getByText('本局得分 3')).toBeTruthy();
     await fireEvent.press(
