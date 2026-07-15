@@ -14,6 +14,7 @@ expo-env.d.ts
 # Local tools and test artifacts
 .android-tools/
 .agents/
+.worktrees/
 artifacts/
 *.apk
 *.log

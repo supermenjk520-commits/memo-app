@@ -214,6 +214,17 @@ describe('HomeScreen', () => {
     });
   });
 
+  it('opens the snake game from the home header', async () => {
+    const view = await render(<HomeScreen />);
+
+    await view.findByRole('tab', { name: '未分类' });
+    await fireEvent.press(
+      view.getByRole('button', { name: '打开小游戏' }),
+    );
+
+    expect(mockedRouterPush).toHaveBeenCalledWith('/snake');
+  });
+
   it('does not create or navigate when no category is available', async () => {
     mockedListCategories.mockResolvedValue([]);
     const view = await render(<HomeScreen />);

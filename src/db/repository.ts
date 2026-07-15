@@ -40,6 +40,10 @@ type NoteRow = {
   updated_at: number;
 };
 
+type GameScoreRow = {
+  high_score: number;
+};
+
 function mapCategory(row: unknown): Category {
   const category = row as CategoryRow;
   return {
@@ -117,6 +121,11 @@ export function createMemoRepository(
           FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
         );
 
+        CREATE TABLE IF NOT EXISTS game_scores (
+          game TEXT PRIMARY KEY NOT NULL,
+          high_score INTEGER NOT NULL DEFAULT 0 CHECK (high_score >= 0)
+        );
+
         CREATE INDEX IF NOT EXISTS idx_notes_category_updated
         ON notes(category_id, updated_at DESC);
       `);
@@ -124,6 +133,26 @@ export function createMemoRepository(
         `INSERT OR IGNORE INTO categories (name, is_system, created_at)
          VALUES (?, ?, ?)`,
         ['未分类', 1, now()],
+      );
+    },
+
+    async getSnakeHighScore() {
+      const row = await database.getFirstAsync(
+        `SELECT high_score
+         FROM game_scores
+         WHERE game = ?`,
+        ['snake'],
+      );
+      return row ? (row as GameScoreRow).high_score : 0;
+    },
+
+    async saveSnakeHighScore(score: number) {
+      await database.runAsync(
+        `INSERT INTO game_scores (game, high_score)
+         VALUES (?, ?)
+         ON CONFLICT(game) DO UPDATE SET
+           high_score = MAX(game_scores.high_score, excluded.high_score)`,
+        ['snake', score],
       );
     },
 
@@ -281,4 +310,12 @@ export async function updateNote(id: number, input: UpdateNoteInput) {
 
 export async function deleteNote(id: number) {
   return (await getRepository()).deleteNote(id);
+}
+
+export async function getSnakeHighScore() {
+  return (await getRepository()).getSnakeHighScore();
+}
+
+export async function saveSnakeHighScore(score: number) {
+  return (await getRepository()).saveSnakeHighScore(score);
 }

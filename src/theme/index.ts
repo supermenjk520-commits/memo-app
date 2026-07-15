@@ -11,6 +11,11 @@ export const colors = {
   onAccent: '#FFFFFF',
   danger: '#B43B35',
   warning: '#9A6618',
+  gameBoard: '#F1F4F0',
+  gameGrid: '#D2DAD4',
+  gameSnake: '#2C8B70',
+  gameSnakeHead: '#105B4C',
+  gameFood: '#D94B43',
 } as const;
 
 export const spacing = {
