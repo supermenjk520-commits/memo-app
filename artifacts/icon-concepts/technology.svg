@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#07100f"/>
+      <stop offset="1" stop-color="#020605"/>
+    </linearGradient>
+    <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#102b27"/>
+      <stop offset="1" stop-color="#071714"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#4fffe0"/>
+      <stop offset="1" stop-color="#12c8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <path d="M282 226h324l136 136v424H282z" fill="#07100f" stroke="#153d36" stroke-width="36" opacity=".55"/>
+  <path d="M282 210h324l136 136v424H282z" fill="url(#sheet)" stroke="url(#edge)" stroke-width="16"/>
+  <path d="M606 210v136h136" fill="#0b1d1a" stroke="url(#edge)" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M360 520h304" fill="none" stroke="#12c8ff" stroke-width="86" stroke-linecap="round" opacity=".18"/>
+  <path d="M360 520h304" fill="none" stroke="#4fffe0" stroke-width="58" stroke-linecap="round"/>
+  <circle cx="360" cy="520" r="29" fill="#d7fff8"/>
+  <path d="M360 650h210" fill="none" stroke="#187e74" stroke-width="18" stroke-linecap="round"/>
+  <path d="M360 704h132" fill="none" stroke="#125a54" stroke-width="18" stroke-linecap="round"/>
+</svg>
